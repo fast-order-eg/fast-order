@@ -747,34 +747,64 @@ class PlatformController extends Controller
     }
 
     /**
-     * Dynamic sitemap index referencing every active merchant store's /sitemap.xml
-     * so Google Search Console (Domain Property) discovers all stores & products automatically.
+     * Dynamic sitemap index referencing every publicly accessible merchant store's /sitemap.xml
+     * so Google & Bing discover all active stores & products without hitting 403/404 expired stores.
      */
     public function storesSitemap(Request $request)
     {
-        $xml = Cache::remember('platform_stores_sitemap_xml', 3600, function () {
+        $baseHost = parse_url($this->platformBaseUrl($request), PHP_URL_HOST) ?: 'fast-order-eg.tech';
+        $cacheKey = 'platform_stores_sitemap_xml_v2_' . md5($baseHost);
+
+        $xml = Cache::remember($cacheKey, 1800, function () use ($baseHost) {
             $tenants = Tenant::query()
                 ->where('is_active', true)
                 ->whereNotNull('slug')
                 ->where('slug', '!=', '')
+                ->where('subscription_status', '!=', 'expired')
                 ->whereHas('products', function ($q) {
                     $q->where('is_active', true);
                 })
+                ->with(['subscriptions' => function ($q) {
+                    $q->where('status', 'active')->with('plan:id,slug,name');
+                }])
                 ->withMax(['products as latest_product_updated_at' => function ($q) {
                     $q->where('is_active', true);
                 }], 'updated_at')
                 ->orderBy('id', 'asc')
                 ->limit(10000)
-                ->get(['id', 'slug', 'custom_domain', 'updated_at']);
+                ->get(['id', 'slug', 'custom_domain', 'subscription_status', 'subscription_ends_at', 'trial_ends_at', 'updated_at']);
 
             $out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
             $out .= '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
             foreach ($tenants as $tenant) {
-                $storeUrl = rtrim($tenant->getStoreUrl(), '/');
-                if (empty($storeUrl)) {
+                // Match EnsureTenantIsActive access rules so expired stores (403) are never listed
+                $activeSub = $tenant->subscriptions->sortByDesc('id')->first();
+                $planSlug = $activeSub?->plan?->slug ?? '';
+                $planName = mb_strtolower($activeSub?->plan?->name ?? '');
+                $isCommission = $activeSub && ($planSlug === 'commission' || str_contains($planName, 'عمولة') || str_contains($planName, 'المحفظة'));
+
+                if (!$isCommission) {
+                    $subExpired = $tenant->subscription_ends_at && $tenant->subscription_ends_at->isPast();
+                    $trialExpired = $tenant->trial_ends_at && $tenant->trial_ends_at->isPast() && !$tenant->subscription_ends_at;
+                    if ($subExpired || $trialExpired) {
+                        continue;
+                    }
+                }
+
+                // Ensure valid DNS subdomain label (<= 63 chars, alphanumeric & hyphens)
+                $slug = strtolower(trim((string) $tenant->slug));
+                if (!preg_match('/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/', $slug)) {
                     continue;
                 }
+
+                $storeUrl = rtrim($tenant->getStoreUrl(), '/');
+                $storeHost = strtolower((string) parse_url($storeUrl, PHP_URL_HOST));
+                // Keep sitemapindex child sitemaps under the same base domain so GSC/Bing never reject cross-host URLs
+                if (!$storeHost || ($storeHost !== $baseHost && !str_ends_with($storeHost, '.' . $baseHost))) {
+                    $storeUrl = "https://{$slug}.{$baseHost}";
+                }
+
                 $loc = htmlspecialchars("{$storeUrl}/sitemap.xml", ENT_XML1 | ENT_QUOTES, 'UTF-8');
                 $rawDate = $tenant->latest_product_updated_at ?: $tenant->updated_at;
                 $lastmod = $rawDate ? \Illuminate\Support\Carbon::parse($rawDate)->toDateString() : now()->toDateString();
@@ -791,7 +821,7 @@ class PlatformController extends Controller
 
         return response($xml, 200, [
             'Content-Type' => 'application/xml; charset=UTF-8',
-            'Cache-Control' => 'public, max-age=3600',
+            'Cache-Control' => 'public, max-age=1800',
         ]);
     }
 
