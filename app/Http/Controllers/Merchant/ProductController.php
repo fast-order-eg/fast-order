@@ -694,12 +694,27 @@ class ProductController extends Controller
                 $colorHash = is_file($colorFull) ? @md5_file($colorFull) : false;
                 if ($colorHash && isset($productImageHashes[$colorHash])) {
                     $matchedUrl = $productImageHashes[$colorHash];
-                    // حذف الملف المكرر من products/colors فقط إذا لم يكن مستخدماً في أي منتج آخر
+                    // حذف الملف المكرر من products/colors فقط إذا لم يكن مستخدماً في أي منتج أو طلب أو سلة متروكة
                     $basename = basename($colorRel);
                     $usedElsewhere = Product::withoutGlobalScopes()
                         ->when($excludeProductId, fn($q) => $q->where('id', '!=', $excludeProductId))
                         ->where('colors', 'like', '%' . $basename . '%')
                         ->exists();
+                    if (!$usedElsewhere) {
+                        $usedElsewhere = \Illuminate\Support\Facades\DB::table('orders')
+                            ->where('items', 'like', '%' . $basename . '%')
+                            ->exists();
+                    }
+                    if (!$usedElsewhere) {
+                        $usedElsewhere = \Illuminate\Support\Facades\DB::table('abandoned_carts')
+                            ->where('cart_data', 'like', '%' . $basename . '%')
+                            ->exists();
+                    }
+                    if (!$usedElsewhere) {
+                        $usedElsewhere = \Illuminate\Support\Facades\DB::table('order_returns')
+                            ->where('items', 'like', '%' . $basename . '%')
+                            ->exists();
+                    }
                     if (!$usedElsewhere) {
                         Storage::disk('public')->delete($colorRel);
                     }
