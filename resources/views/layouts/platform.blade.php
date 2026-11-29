@@ -19,6 +19,7 @@
     <meta name="author" content="Fast Order Platform">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="{{ url()->current() }}" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fast-order-eg.tech/llms.txt" />
 
     <!-- Open Graph / Facebook / WhatsApp Meta Tags -->
     <meta property="og:type" content="website" />
@@ -47,24 +48,37 @@
       '@context' => 'https://schema.org',
       '@type' => 'SoftwareApplication',
       'name' => 'Fast Order',
-      'alternateName' => ['فاست أوردر', 'فاست اوردر', 'FastOrder', 'بديل ايزي اوردر', 'Easy Order Alternative'],
-      'operatingSystem' => 'All',
+      'alternateName' => ['فاست أوردر', 'فاست اوردر', 'FastOrder', 'بديل ايزي اوردر', 'Easy Order Alternative', 'بديل شوبيفاي في مصر'],
+      'operatingSystem' => 'All (Web-based SaaS)',
       'applicationCategory' => 'BusinessApplication',
-      'description' => 'منصة متكاملة لبناء وتطوير المتاجر الإلكترونية في الوطن العربي بدون عمولات وبتقنيات سرعة فائقة.',
+      'description' => 'منصة مصرية متكاملة لبناء وتطوير المتاجر الإلكترونية وصفحات الهبوط للدفع عند الاستلام بعمولة 0% وأسعار بالجنيه المصري.',
       'url' => 'https://fast-order-eg.tech',
       'offers' => [
-        '@type' => 'Offer',
-        'price' => '500',
-        'priceCurrency' => 'EGP',
-        'availability' => 'https://schema.org/InStock',
-      ],
-      'aggregateRating' => [
-        '@type' => 'AggregateRating',
-        'ratingValue' => '4.9',
-        'ratingCount' => '1450',
+        [
+          '@type' => 'Offer',
+          'name' => 'باقة الدفع على الطلب',
+          'price' => '2',
+          'priceCurrency' => 'EGP',
+          'availability' => 'https://schema.org/InStock',
+        ],
+        [
+          '@type' => 'Offer',
+          'name' => 'الباقة الشهرية غير المحدودة',
+          'price' => '500',
+          'priceCurrency' => 'EGP',
+          'availability' => 'https://schema.org/InStock',
+        ],
+        [
+          '@type' => 'Offer',
+          'name' => 'الباقة السنوية غير المحدودة',
+          'price' => '5000',
+          'priceCurrency' => 'EGP',
+          'availability' => 'https://schema.org/InStock',
+        ],
       ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
+    @stack('head_schema')
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,13 +376,15 @@
 
                 <!-- Col 2: Quick Links -->
                 <div class="lg:col-span-2 space-y-4">
-                    <h4 class="text-base font-bold text-white tracking-wide">روابط سريعة</h4>
+                    <h4 class="text-base font-bold text-white tracking-wide">روابط ومقارنات</h4>
                     <ul class="space-y-2.5 text-sm font-medium text-gray-400">
                         <li><a href="{{ route('main.home') }}#features" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> المميزات</a></li>
-                        <li><a href="{{ route('main.home') }}#how-it-works" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> كيف تبدأ</a></li>
-                        <li><a href="{{ route('main.home') }}#pricing" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> الباقات والأسعار</a></li>
-                        <li><a href="{{ route('main.about') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> من نحن</a></li>
-                        <li><a href="{{ route('main.help') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> مركز المساعدة</a></li>
+                        <li><a href="{{ route('platform.pricing') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> الباقات والأسعار</a></li>
+                        <li><a href="{{ route('main.seo.easy-order') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> بديل ايزي اوردر</a></li>
+                        <li><a href="{{ route('main.seo.shopify') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> بديل شوبيفاي في مصر</a></li>
+                        <li><a href="{{ route('main.seo.create-store') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> إنشاء متجر إلكتروني</a></li>
+                        <li><a href="{{ route('main.seo.cod') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> منصة الدفع عند الاستلام</a></li>
+                        <li><a href="{{ route('main.seo.compare') }}" class="hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> مقارنة المنصات</a></li>
                     </ul>
                 </div>
 
@@ -403,7 +419,7 @@
                             </div>
                             <div>
                                 <div class="text-xs text-gray-400">البريد الإلكتروني</div>
-                                <div class="font-bold text-white font-mono text-xs">support@fastorder.test</div>
+                                <div class="font-bold text-white font-mono text-xs">support@fast-order-eg.tech</div>
                             </div>
                         </div>
                         <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/5">

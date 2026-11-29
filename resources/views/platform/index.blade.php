@@ -298,11 +298,12 @@
     <title>فاست أوردر | Fast Order — أفضل منصة لإنشاء متجر إلكتروني وستور في مصر | بديل ايزي اوردر وشوبيفاي</title>
     <meta name="title" content="فاست أوردر | Fast Order — أفضل منصة لإنشاء متجر إلكتروني وستور في مصر | بديل ايزي اوردر وشوبيفاي">
     <meta name="description" content="أنشئ متجرك الإلكتروني وصفحة الهبوط في دقائق مع فاست أوردر (Fast Order). البديل الأقوى لمنصة ايزي اوردر وشوبيفاي في مصر: أسرع شيك أوت لزيادة مبيعات الدفع عند الاستلام، ربط فوري لبكسل تيك توك وفيسبوك، عمولة 0%، وتأكيد فوري للطلبات بالواتساب.">
-    <meta name="keywords" content="فاست اوردر, فاست أوردر, Fast Order, FastOrder, ايزي اوردر, بديل ايزي اوردر, Easy Order, EasyOrder, منصة ايزي اوردر, انشاء متجر الكتروني, عمل متجر الكتروني, تصميم متجر الكتروني, انشاء ستور, عمل ستور, ستور اونلاين, متجر الكتروني مصر, منصة تجارة الكترونية, الدفع عند الاستلام, مبيعات الدفع عند الاستلام, بديل شوبيفاي في مصر, بيكسل تيك توك, بيكسل فيسبوك, تأكيد الطلبات بالواتساب, شحن المحافظات">
+    <meta name="keywords" content="فاست اوردر, فاست أوردر, Fast Order, FastOrder, ايزي اوردر, بديل ايزي اوردر, Easy Order, EasyOrder, منصة ايزي اوردر, بديل شوبيفاي في مصر, سلة, زد, ووكومرس, اكسباند كارت, انشاء متجر الكتروني, عمل متجر الكتروني في مصر, تصميم متجر الكتروني, انشاء ستور, عمل ستور, ستور اونلاين, متجر الكتروني مصر, منصة تجارة الكترونية, الدفع عند الاستلام, صفحة هبوط, مبيعات الدفع عند الاستلام, بيكسل تيك توك, بيكسل فيسبوك, تأكيد الطلبات بالواتساب, شحن المحافظات">
     <meta name="author" content="Fast Order">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://fast-order-eg.tech">
     <link rel="alternate" hreflang="ar" href="https://fast-order-eg.tech">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fast-order-eg.tech/llms.txt">
 
     <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website">
@@ -806,11 +807,11 @@
 
                 <!-- Desktop Navigation Links (Clean & Icon-Free) -->
                 <nav class="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-semibold text-slate-600 dark:text-gray-300">
-                    <a href="#features" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('features')"></a>
-                    <a href="#how-it-works" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('howItWorks')"></a>
-                    <a href="#pricing" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('pricing')"></a>
-                    <a href="#testimonials" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('partners')"></a>
-                    <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('faq')"></a>
+                    <a href="#features" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('features')">المميزات</a>
+                    <a href="#how-it-works" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('howItWorks')">إزاي تبدأ</a>
+                    <a href="#pricing" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('pricing')">الباقات والأسعار</a>
+                    <a href="#testimonials" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('partners')">آراء التجار</a>
+                    <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-2" x-text="trans('faq')">الأسئلة الشائعة</a>
                 </nav>
 
                 <!-- Action Buttons & Controls (Theme / Language Toggle) -->
@@ -823,21 +824,21 @@
                     <!-- Language Toggle Button -->
                     <button @click="setLang(lang === 'ar' ? 'en' : 'ar')" class="px-3.5 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-gray-300 transition-all">
                         <i class="fa-solid fa-globe text-brand-500"></i>
-                        <span x-text="lang === 'ar' ? 'EN' : 'العربية'"></span>
+                        <span x-text="lang === 'ar' ? 'EN' : 'العربية'">EN</span>
                     </button>
 
                     <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
-                        <span x-text="trans('login')"></span>
+                        <span x-text="trans('login')">تسجيل الدخول</span>
                     </a>
                     <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-0.5 transition-all duration-300">
-                        <i class="fa-solid fa-rocket ml-1.5 mr-1.5"></i> <span x-text="trans('startNow')"></span>
+                        <i class="fa-solid fa-rocket ml-1.5 mr-1.5"></i> <span x-text="trans('startNow')">ابدأ</span>
                     </a>
                 </div>
 
                 <!-- Mobile Header Control Center (Direct Start Now button + Menu Toggle) -->
                 <div class="flex items-center gap-2 md:hidden">
                     <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="h-10 px-3.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-pink-600 shadow-md shadow-brand-500/20 active:scale-95 transition-all whitespace-nowrap flex items-center justify-center gap-1.5 shrink-0">
-                        <i class="fa-solid fa-rocket text-xs"></i> <span x-text="trans('startNow')"></span>
+                        <i class="fa-solid fa-rocket text-xs"></i> <span x-text="trans('startNow')">ابدأ</span>
                     </a>
                     <button @click="mobileMenuOpen = !mobileMenuOpen" class="w-10 h-10 aspect-square flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-gray-300 focus:outline-none shrink-0 transition-all" aria-label="Toggle Menu">
                         <i class="fa-solid text-base leading-none" :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
@@ -859,27 +860,27 @@
                 <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-white/10">
                     <button @click="setLang(lang === 'ar' ? 'en' : 'ar')" class="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-gray-200 hover:bg-slate-200 dark:hover:bg-white/10 transition-all">
                         <i class="fa-solid fa-globe text-brand-500"></i>
-                        <span x-text="lang === 'ar' ? 'English (EN)' : 'العربية (AR)'"></span>
+                        <span x-text="lang === 'ar' ? 'English (EN)' : 'العربية (AR)'">English (EN)</span>
                     </button>
                     <button @click="toggleDarkMode()" class="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-gray-200 hover:bg-slate-200 dark:hover:bg-white/10 transition-all">
                         <i class="fa-solid" :class="darkMode ? 'fa-sun text-amber-400' : 'fa-moon text-indigo-400'"></i>
-                        <span x-text="darkMode ? (lang === 'ar' ? 'فاتح ☀️' : 'Light ☀️') : (lang === 'ar' ? 'داكن 🌙' : 'Dark 🌙')"></span>
+                        <span x-text="darkMode ? (lang === 'ar' ? 'فاتح ☀️' : 'Light ☀️') : (lang === 'ar' ? 'داكن 🌙' : 'Dark 🌙')">فاتح ☀️</span>
                     </button>
                 </div>
 
                 <div class="flex flex-col space-y-1.5 font-semibold text-slate-700 dark:text-gray-200">
-                    <a href="#features" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('features')"></a>
-                    <a href="#how-it-works" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('howItWorks')"></a>
-                    <a href="#pricing" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('pricing')"></a>
-                    <a href="#testimonials" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('partners')"></a>
-                    <a href="#faq" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('faq')"></a>
+                    <a href="#features" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('features')">المميزات</a>
+                    <a href="#how-it-works" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('howItWorks')">إزاي تبدأ</a>
+                    <a href="#pricing" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('pricing')">الباقات والأسعار</a>
+                    <a href="#testimonials" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('partners')">آراء التجار</a>
+                    <a href="#faq" @click="mobileMenuOpen = false" class="py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors" x-text="trans('faq')">الأسئلة الشائعة</a>
                 </div>
                 <div class="pt-4 border-t border-slate-200 dark:border-white/10 flex flex-col gap-3">
                     <a href="{{ Route::has('login') ? route('login') : url('/login') }}" class="w-full py-3 rounded-xl text-center font-bold text-slate-700 dark:text-gray-200 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-white/10 transition-all">
-                        <span x-text="trans('login')"></span>
+                        <span x-text="trans('login')">تسجيل الدخول</span>
                     </a>
                     <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="w-full py-3 rounded-xl text-center font-bold text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-pink-600 hover:opacity-95 shadow-lg shadow-brand-500/25 transition-all">
-                        <i class="fa-solid fa-rocket ml-1.5 mr-1.5"></i> <span x-text="trans('startNow')"></span>
+                        <i class="fa-solid fa-rocket ml-1.5 mr-1.5"></i> <span x-text="trans('startNow')">ابدأ</span>
                     </a>
                 </div>
             </div>
@@ -902,54 +903,52 @@
                                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                     <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
-                                <span x-text="trans('heroBadge')"></span>
+                                <span x-text="trans('heroBadge')">⚡ المنصة الأسرع لمتاجر الدفع عند الاستلام في مصر</span>
                             </div>
 
                             <!-- Heading with Dynamic Cycling Words & Shimmer Gradient -->
                             <h1 class="text-2xl sm:text-3xl lg:text-4xl xl:text-[44px] font-black leading-[1.45] sm:leading-[1.5] lg:leading-[1.55] text-slate-900 dark:text-white">
-                                <span class="block mb-2 sm:mb-3.5" x-text="trans('heroTitle')"></span>
+                                <span class="block mb-2 sm:mb-3.5" x-text="trans('heroTitle')">أنشئ متجرك الإلكتروني في دقائق</span>
                                 <span class="inline-flex items-center flex-wrap gap-2.5 transition-all duration-300 transform" 
                                       :class="phraseAnimating ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'">
-                                    <span class="animate-gradient-text" x-text="currentHeroPhrase.text"></span>
+                                    <span class="animate-gradient-text" x-text="currentHeroPhrase.text">واستقبل أوردِرات الدفع عند الاستلام فوراً!</span>
                                     <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 shadow-xs shrink-0">
-                                        <i :class="currentHeroPhrase.icon" class="text-sm sm:text-base"></i>
+                                        <i :class="currentHeroPhrase.icon" class="fa-solid fa-bolt text-amber-500 text-sm sm:text-base"></i>
                                     </span>
                                 </span>
                             </h1>
 
                             <!-- Headline & Subtitle (Concise on mobile, detailed on desktop) -->
-                            <p class="text-sm sm:hidden text-slate-600 dark:text-gray-300 font-normal leading-relaxed max-w-sm mx-auto" x-text="trans('heroDescMobile')">
-                            </p>
-                            <p class="hidden sm:block text-base sm:text-lg text-slate-600 dark:text-gray-300 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0" x-text="trans('heroDesc')">
-                            </p>
+                            <p class="text-sm sm:hidden text-slate-600 dark:text-gray-300 font-normal leading-relaxed max-w-sm mx-auto" x-text="trans('heroDescMobile')">شيك أوت سريع في خطوة واحدة، شحن لـ 27 محافظة، وبدون أي عمولة على مبيعاتك.</p>
+                            <p class="hidden sm:block text-base sm:text-lg text-slate-600 dark:text-gray-300 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0" x-text="trans('heroDesc')">شيك أوت فائق السرعة في خطوة واحدة لمضاعفة مبيعاتك، أسعار شحن مخصصة لـ 27 محافظة، وربط بيكسل تيك توك وفيسبوك بضغطة زر — مع 0% عمولة على مبيعاتك.</p>
 
                             <!-- Modern Compact Feature Pills (Hidden on mobile to keep view clean) -->
                             <div class="hidden sm:flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 pb-1">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 text-xs font-bold shadow-xs">
                                     <i class="fa-solid fa-bolt text-amber-500"></i>
                                     <span x-show="lang === 'ar'">شيك أوت سريع خطوة واحدة</span>
-                                    <span x-show="lang === 'en'">1-Step Fast Checkout</span>
+                                    <span x-show="lang === 'en'" style="display:none;">1-Step Fast Checkout</span>
                                 </span>
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-500/10 text-brand-700 dark:text-brand-300 border border-brand-500/20 text-xs font-bold shadow-xs">
                                     <i class="fa-solid fa-truck-fast text-brand-500"></i>
                                     <span x-show="lang === 'ar'">شحن لـ 27 محافظة</span>
-                                    <span x-show="lang === 'en'">27 Governorates Shipping</span>
+                                    <span x-show="lang === 'en'" style="display:none;">27 Governorates Shipping</span>
                                 </span>
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-500/10 text-pink-700 dark:text-pink-300 border border-pink-500/20 text-xs font-bold shadow-xs">
                                     <i class="fa-solid fa-chart-line text-pink-500"></i>
                                     <span x-show="lang === 'ar'">ربط بيكسل فوري</span>
-                                    <span x-show="lang === 'en'">Instant Pixel Tracking</span>
+                                    <span x-show="lang === 'en'" style="display:none;">Instant Pixel Tracking</span>
                                 </span>
                             </div>
 
                             <!-- CTA Buttons -->
                             <div class="flex flex-row items-center justify-center lg:justify-start gap-3 pt-2">
                                 <a href="{{ Route::has('register') ? route('register') : '#pricing' }}" class="flex-1 sm:flex-none px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-bold text-xs sm:text-base text-white bg-gradient-to-r from-brand-600 via-indigo-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 active:scale-95 transition-all text-center flex items-center justify-center gap-2 group whitespace-nowrap">
-                                    <span x-text="trans('heroCtaStart')"></span>
+                                    <span x-text="trans('heroCtaStart')">ابدأ متجرك الآن 🚀</span>
                                     <i class="fa-solid fa-rocket text-xs"></i>
                                 </a>
                                 <a href="#pricing" class="px-5 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-bold text-xs sm:text-base text-slate-700 dark:text-gray-300 bg-white dark:bg-dark-card hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200 dark:border-white/10 transition-all text-center flex items-center justify-center whitespace-nowrap">
-                                    <span x-text="trans('heroCtaFeatures')"></span>
+                                    <span x-text="trans('heroCtaFeatures')">استكشف الباقات والأسعار</span>
                                 </a>
                             </div>
 
@@ -957,19 +956,19 @@
                             <div class="pt-3 sm:pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs font-semibold text-slate-500 dark:text-gray-400">
                                 <div class="inline-flex items-center gap-1.5">
                                     <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
-                                    <span x-text="trans('heroCheckZeroComm')"></span>
+                                    <span x-text="trans('heroCheckZeroComm')">0% عمولة على مبيعاتك</span>
                                 </div>
                                 <div class="inline-flex items-center gap-1.5">
                                     <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
-                                    <span x-text="trans('heroCheckFree')"></span>
+                                    <span x-text="trans('heroCheckFree')">تفعيل فوري في دقيقة</span>
                                 </div>
                                 <div class="inline-flex items-center gap-1.5 hidden sm:inline-flex">
                                     <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
-                                    <span x-text="trans('heroCheckNoCard')"></span>
+                                    <span x-text="trans('heroCheckNoCard')">بدون اشتراكات دولارية مكلفة</span>
                                 </div>
                                 <div class="inline-flex items-center gap-1.5 hidden sm:inline-flex">
                                     <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
-                                    <span x-text="trans('heroCheckSupport')"></span>
+                                    <span x-text="trans('heroCheckSupport')">دعم فني وتدريب مصري 24/7</span>
                                 </div>
                             </div>
 
@@ -1116,41 +1115,41 @@
                         
                         <div class="space-y-1 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5">
                             <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-gradient tracking-tight">
-                                <span x-text="lang === 'ar' ? '{{ $stats['active_stores']['ar'] }}' : '{{ $stats['active_stores']['en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['active_stores']['ar'] }}' : '{{ $stats['active_stores']['en'] }}'">{{ $stats['active_stores']['ar'] }}</span>
                             </div>
                             <div class="text-sm font-semibold text-slate-500 dark:text-gray-400 flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-store text-brand-500 dark:text-brand-400"></i>
-                                <span x-text="lang === 'ar' ? '{{ $stats['active_stores']['label_ar'] }}' : '{{ $stats['active_stores']['label_en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['active_stores']['label_ar'] }}' : '{{ $stats['active_stores']['label_en'] }}'">{{ $stats['active_stores']['label_ar'] }}</span>
                             </div>
                         </div>
 
                         <div class="space-y-1 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5">
                             <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-gradient tracking-tight">
-                                <span x-text="lang === 'ar' ? '{{ $stats['daily_orders']['ar'] }}' : '{{ $stats['daily_orders']['en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['daily_orders']['ar'] }}' : '{{ $stats['daily_orders']['en'] }}'">{{ $stats['daily_orders']['ar'] }}</span>
                             </div>
                             <div class="text-sm font-semibold text-slate-500 dark:text-gray-400 flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-bag-shopping text-pink-500 dark:text-pink-400"></i>
-                                <span x-text="lang === 'ar' ? '{{ $stats['daily_orders']['label_ar'] }}' : '{{ $stats['daily_orders']['label_en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['daily_orders']['label_ar'] }}' : '{{ $stats['daily_orders']['label_en'] }}'">{{ $stats['daily_orders']['label_ar'] }}</span>
                             </div>
                         </div>
 
                         <div class="space-y-1 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5">
                             <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-gradient tracking-tight">
-                                <span x-text="lang === 'ar' ? '{{ $stats['uptime']['ar'] }}' : '{{ $stats['uptime']['en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['uptime']['ar'] }}' : '{{ $stats['uptime']['en'] }}'">{{ $stats['uptime']['ar'] }}</span>
                             </div>
                             <div class="text-sm font-semibold text-slate-500 dark:text-gray-400 flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-server text-emerald-500 dark:text-emerald-400"></i>
-                                <span x-text="lang === 'ar' ? '{{ $stats['uptime']['label_ar'] }}' : '{{ $stats['uptime']['label_en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['uptime']['label_ar'] }}' : '{{ $stats['uptime']['label_en'] }}'">{{ $stats['uptime']['label_ar'] }}</span>
                             </div>
                         </div>
 
                         <div class="space-y-1 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-100 dark:border-white/5">
                             <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-gradient tracking-tight">
-                                <span x-text="lang === 'ar' ? '{{ $stats['monthly_sales']['ar'] }}' : '{{ $stats['monthly_sales']['en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['monthly_sales']['ar'] }}' : '{{ $stats['monthly_sales']['en'] }}'">{{ $stats['monthly_sales']['ar'] }}</span>
                             </div>
                             <div class="text-sm font-semibold text-slate-500 dark:text-gray-400 flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-money-bill-trend-up text-amber-500"></i>
-                                <span x-text="lang === 'ar' ? '{{ $stats['monthly_sales']['label_ar'] }}' : '{{ $stats['monthly_sales']['label_en'] }}'"></span>
+                                <span x-text="lang === 'ar' ? '{{ $stats['monthly_sales']['label_ar'] }}' : '{{ $stats['monthly_sales']['label_en'] }}'">{{ $stats['monthly_sales']['label_ar'] }}</span>
                             </div>
                         </div>
 
@@ -1165,12 +1164,10 @@
                     <!-- Section Header -->
                     <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal reveal-up">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span x-text="trans('featuresSub')"></span>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span x-text="trans('featuresSub')">ليه تختار فاست اوردر؟</span>
                         </div>
-                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white" x-text="trans('featuresTitle')">
-                        </h2>
-                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('featuresDesc')">
-                        </p>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white" x-text="trans('featuresTitle')">كل اللي محتاجه عشان تضاعف مبيعاتك وأرباحك في منصة واحدة</h2>
+                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('featuresDesc')">صممنا فاست اوردر عشان تحل مشاكل التاجر في السوق المصري: شيك أوت سريع يقلل السلات المتروكة، وتأكيد بالواتساب يقلل المرتجعات، وتتبع إعلانات دقيق 100%.</p>
                     </div>
 
                     <!-- Features Grid -->
@@ -1207,13 +1204,13 @@
                     <div class="mt-16 reveal reveal-zoom rounded-3xl bg-gradient-to-r from-brand-500/10 via-indigo-500/5 to-pink-500/10 dark:from-brand-900/60 dark:via-indigo-900/40 dark:to-pink-900/60 border border-brand-500/20 dark:border-brand-500/30 p-8 lg:p-12 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
                         <div class="absolute -right-20 -top-20 w-60 h-60 bg-brand-500/10 dark:bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
                         <div class="space-y-3 text-center lg:text-right relative z-10 max-w-2xl">
-                            <span class="px-3 py-1 rounded-full bg-pink-500/10 dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 text-xs font-bold border border-pink-500/20 dark:border-pink-500/30 inline-block" x-text="trans('transferBadge')"></span>
-                            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white" x-text="trans('transferTitle')"></h3>
-                            <p class="text-slate-600 dark:text-gray-300 text-sm sm:text-base" x-text="trans('transferDesc')"></p>
+                            <span class="px-3 py-1 rounded-full bg-pink-500/10 dark:bg-pink-500/20 text-pink-600 dark:text-pink-300 text-xs font-bold border border-pink-500/20 dark:border-pink-500/30 inline-block" x-text="trans('transferBadge')">نقل متجرك مجاناً 🚀</span>
+                            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white" x-text="trans('transferTitle')">عندك متجر حالياً وعايز تنقل لفاست اوردر؟</h3>
+                            <p class="text-slate-600 dark:text-gray-300 text-sm sm:text-base" x-text="trans('transferDesc')">فريقنا الفني بينقلك متجرك ومنتجاتك وبيانات عملائك مجاناً وبدون أي توقف لإعلاناتك أو مبيعاتك في أقل من 24 ساعة!</p>
                         </div>
                         <div class="relative z-10 shrink-0 w-full sm:w-auto">
                             <a href="#contact" class="px-8 py-4 rounded-2xl font-bold text-sm text-slate-800 dark:text-dark-bg bg-white hover:bg-slate-100 dark:hover:bg-gray-100 transition-all shadow-xl shadow-slate-200 dark:shadow-none flex items-center justify-center gap-2">
-                                <span x-text="trans('transferCta')"></span>
+                                <span x-text="trans('transferCta')">تواصل مع فريق النقل المجاني</span>
                                 <i class="fa-solid fa-headset text-brand-600"></i>
                             </a>
                         </div>
@@ -1229,12 +1226,10 @@
                     <!-- Section Header -->
                     <div class="text-center max-w-3xl mx-auto mb-20 space-y-4 reveal reveal-up">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-500 dark:text-pink-400 text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-solid fa-shoe-prints"></i> <span x-text="trans('howSub')"></span>
+                            <i class="fa-solid fa-shoe-prints"></i> <span x-text="trans('howSub')">خطوات البداية</span>
                         </div>
-                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white" x-text="trans('howTitle')">
-                        </h2>
-                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('howDesc')">
-                        </p>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white" x-text="trans('howTitle')">انطلاقتك في البيع أونلاين أسهل مما تتخيل</h2>
+                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('howDesc')">في 3 خطوات بس، متجرك هيكون جاهز ومتاح على النت لاستقبال مئات الأوردرات يومياً وتحقيق أعلى أرباح.</p>
                     </div>
 
                     <!-- 3 Steps Grid -->
@@ -1274,7 +1269,7 @@
                     <!-- Action CTA inside How It Works -->
                     <div class="mt-16 text-center reveal reveal-zoom">
                         <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-brand-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-1 transition-all duration-300">
-                            <span x-text="trans('howCta')"></span>
+                            <span x-text="trans('howCta')">ابدأ خطوتك الأولى الآن مجاناً</span>
                             <i class="fa-solid" :class="lang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'"></i>
                         </a>
                     </div>
@@ -1289,12 +1284,10 @@
                     <!-- Section Header -->
                     <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal reveal-up">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-solid fa-tag"></i> <span x-text="trans('pricingSub')"></span>
+                            <i class="fa-solid fa-tag"></i> <span x-text="trans('pricingSub')">باقات واضحة وبدون عمولات</span>
                         </div>
-                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white" x-text="trans('pricingTitle')">
-                        </h2>
-                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('pricingDesc')">
-                        </p>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white" x-text="trans('pricingTitle')">اختار الباقة اللي تناسب حجم شغلك بدون أي مصاريف خفية</h2>
+                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('pricingDesc')">اختر باقة الدفع على الطلب (2 جنيه فقط لكل أوردر) أو الاشتراك الشهري أو السنوي الشامل بعمولة 0% وبدون أي مصاريف خفية.</p>
                     </div>
 
                     <!-- Pricing Cards Grid -->
@@ -1311,11 +1304,11 @@
                                     <div class="mb-4 min-h-[28px] flex items-center">
                                         @if($plan['featured'])
                                             <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-brand-600 via-indigo-600 to-pink-600 text-white text-xs font-black uppercase tracking-wider shadow-md">
-                                                ★ <span x-text="lang === 'ar' ? '{{ $plan['badge_ar'] }}' : '{{ $plan['badge_en'] }}'"></span>
+                                                ★ <span x-text="lang === 'ar' ? '{{ $plan['badge_ar'] }}' : '{{ $plan['badge_en'] }}'">{{ $plan['badge_ar'] }}</span>
                                             </span>
                                         @elseif(isset($plan['badge_ar']))
                                             <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-brand-600 dark:text-brand-300 border border-slate-200 dark:border-white/10 text-xs font-bold">
-                                                ✨ <span x-text="lang === 'ar' ? '{{ $plan['badge_ar'] }}' : '{{ $plan['badge_en'] }}'"></span>
+                                                ✨ <span x-text="lang === 'ar' ? '{{ $plan['badge_ar'] }}' : '{{ $plan['badge_en'] }}'">{{ $plan['badge_ar'] }}</span>
                                             </span>
                                         @endif
                                     </div>
@@ -1333,39 +1326,33 @@
                                     <!-- Price Display -->
                                     <div class="mb-8 pb-6 border-b border-slate-200 dark:border-white/10 flex items-baseline gap-2">
                                         <span class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">{{ $plan['price'] }}</span>
-                                        <span class="text-base font-bold text-brand-600 dark:text-brand-400" x-text="lang === 'ar' ? 'ج.م / {{ $plan['period_ar'] }}' : 'EGP / {{ $plan['period_en'] }}'"></span>
+                                        <span class="text-base font-bold text-brand-600 dark:text-brand-400" x-text="lang === 'ar' ? 'ج.م / {{ $plan['period_ar'] }}' : 'EGP / {{ $plan['period_en'] }}'">ج.م / {{ $plan['period_ar'] }}</span>
                                     </div>
 
                                     <!-- Features List -->
                                     <div class="space-y-4 mb-8">
-                                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-400" x-text="trans('pricingIncluded')"></div>
-                                        <ul class="space-y-3 text-sm text-slate-600 dark:text-gray-300">
-                                            <!-- Arabic Features -->
-                                            <template x-if="lang === 'ar'">
-                                                <div class="space-y-3">
-                                                    @foreach($plan['features_ar'] as $feat)
-                                                        <li class="flex items-start gap-3">
-                                                            <div class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
-                                                                <i class="fa-solid fa-check text-[10px]"></i>
-                                                            </div>
-                                                            <span class="leading-snug">{{ $feat }}</span>
-                                                        </li>
-                                                    @endforeach
-                                                </div>
-                                            </template>
-                                            <!-- English Features -->
-                                            <template x-if="lang === 'en'">
-                                                <div class="space-y-3">
-                                                    @foreach($plan['features_en'] as $feat)
-                                                        <li class="flex items-start gap-3">
-                                                            <div class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
-                                                                <i class="fa-solid fa-check text-[10px]"></i>
-                                                            </div>
-                                                            <span class="leading-snug">{{ $feat }}</span>
-                                                        </li>
-                                                    @endforeach
-                                                </div>
-                                            </template>
+                                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-gray-400" x-text="trans('pricingIncluded')">المميزات المشمولة في الباقة:</div>
+                                        <!-- Arabic Features (SSR-visible for Googlebot & AI Search) -->
+                                        <ul x-show="lang === 'ar'" class="space-y-3 text-sm text-slate-600 dark:text-gray-300">
+                                            @foreach($plan['features_ar'] as $feat)
+                                                <li class="flex items-start gap-3">
+                                                    <div class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                                                        <i class="fa-solid fa-check text-[10px]"></i>
+                                                    </div>
+                                                    <span class="leading-snug">{{ $feat }}</span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                        <!-- English Features -->
+                                        <ul x-show="lang === 'en'" style="display: none;" class="space-y-3 text-sm text-slate-600 dark:text-gray-300">
+                                            @foreach($plan['features_en'] as $feat)
+                                                <li class="flex items-start gap-3">
+                                                    <div class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                                                        <i class="fa-solid fa-check text-[10px]"></i>
+                                                    </div>
+                                                    <span class="leading-snug">{{ $feat }}</span>
+                                                </li>
+                                            @endforeach
                                         </ul>
                                     </div>
                                 </div>
@@ -1373,7 +1360,7 @@
                                 <!-- CTA Button -->
                                 <div>
                                     <a href="{{ $plan['cta_link'] }}" class="w-full py-4 rounded-2xl font-bold text-center block transition-all duration-300 {{ $plan['featured'] ? 'bg-gradient-to-r from-brand-600 via-indigo-600 to-pink-600 hover:from-brand-500 hover:to-pink-500 text-white shadow-xl shadow-brand-500/30 hover:shadow-brand-500/50 hover:-translate-y-0.5' : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20' }}">
-                                        <span x-text="lang === 'ar' ? '{{ $plan['cta_text_ar'] }}' : '{{ $plan['cta_text_en'] }}'"></span>
+                                        <span x-text="lang === 'ar' ? '{{ $plan['cta_text_ar'] }}' : '{{ $plan['cta_text_en'] }}'">{{ $plan['cta_text_ar'] }}</span>
                                     </a>
                                 </div>
 
@@ -1384,7 +1371,7 @@
                     <!-- Guarantee Notice -->
                     <div class="mt-12 text-center text-sm text-slate-500 dark:text-gray-400 flex items-center justify-center gap-2 reveal reveal-up">
                         <i class="fa-solid fa-shield-halved text-brand-500 dark:text-brand-400"></i>
-                        <span x-text="trans('pricingGuarantee')"></span>
+                        <span x-text="trans('pricingGuarantee')">جميع الباقات تشمل استضافة سحابية سريعة جداً، شهادة أمان SSL مجانية، ونسخ احتياطي يومي تلقائي.</span>
                     </div>
 
                 </div>
@@ -1397,13 +1384,12 @@
                     <!-- Section Header -->
                     <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 reveal reveal-up">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-solid fa-quote-right"></i> <span x-text="trans('testimSub')"></span>
+                            <i class="fa-solid fa-quote-right"></i> <span x-text="trans('testimSub')">تجار فاست اوردر</span>
                         </div>
                         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-                            <span x-text="trans('testimTitle')"></span>
+                            <span x-text="trans('testimTitle')">إيه اللي بيقوله التجار عن تجربتهم مع فاست اوردر؟</span>
                         </h2>
-                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('testimDesc')">
-                        </p>
+                        <p class="text-base sm:text-lg text-slate-500 dark:text-gray-400 font-normal leading-relaxed" x-text="trans('testimDesc')">انضم لرواد الأعمال وأصحاب المتاجر اللي بيعتمدوا على فاست اوردر يومياً لمضاعفة مبيعاتهم وتطوير تجارتهم.</p>
                     </div>
 
                     <!-- Testimonials Grid -->
@@ -1451,7 +1437,7 @@
 
                     <!-- Brand Logos Trust Strip -->
                     <div class="mt-20 pt-12 border-t border-slate-200 dark:border-white/5 text-center reveal reveal-up">
-                        <div class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-gray-400 mb-8" x-text="trans('trustStripTitle')"></div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-gray-400 mb-8" x-text="trans('trustStripTitle')">متوافق مع جميع حلول الدفع والشحن في مصر</div>
                         <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-16 opacity-60 hover:opacity-90 transition-opacity">
                             <span class="text-lg font-black text-slate-800 dark:text-white tracking-wider flex items-center gap-2"><i class="fa-solid fa-credit-card text-brand-500"></i> VISA & MasterCard</span>
                             <span class="text-lg font-black text-slate-800 dark:text-white tracking-wider flex items-center gap-2"><i class="fa-solid fa-truck-fast text-amber-500"></i> Bosta / بوسطة</span>
@@ -1471,13 +1457,12 @@
                     <!-- Section Header -->
                     <div class="text-center mb-16 space-y-4 reveal reveal-up">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-solid fa-circle-question"></i> <span x-text="trans('faqSub')"></span>
+                            <i class="fa-solid fa-circle-question"></i> <span x-text="trans('faqSub')">إجابات مباشرة</span>
                         </div>
                         <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
-                            <span x-text="trans('faqTitle')"></span>
+                            <span x-text="trans('faqTitle')">الأسئلة الشائعة حول منصة فاست اوردر (Fast Order)</span>
                         </h2>
-                        <p class="text-base text-slate-500 dark:text-gray-400 font-normal" x-text="trans('faqDesc')">
-                        </p>
+                        <p class="text-base text-slate-500 dark:text-gray-400 font-normal" x-text="trans('faqDesc')">إجابات على أهم الاستفسارات اللي بتهمك قبل ما تبدأ، وفريق الدعم الفني معاك خطوة بخطوة.</p>
                     </div>
 
                     <!-- Accordion List -->
@@ -1523,12 +1508,12 @@
                     <!-- Still Have Questions Banner -->
                     <div class="mt-12 text-center p-8 rounded-3xl bg-white dark:bg-dark-card border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 reveal reveal-zoom">
                         <div class="text-right" :class="lang === 'ar' ? 'text-right' : 'text-left'">
-                            <div class="text-lg font-bold text-slate-900 dark:text-white mb-1" x-text="trans('faqContactTitle')"></div>
-                            <div class="text-sm text-slate-500 dark:text-gray-400" x-text="trans('faqContactDesc')"></div>
+                            <div class="text-lg font-bold text-slate-900 dark:text-white mb-1" x-text="trans('faqContactTitle')">عندك سؤال أو استفسار تاني؟</div>
+                            <div class="text-sm text-slate-500 dark:text-gray-400" x-text="trans('faqContactDesc')">فريقنا متاح دايماً على مدار الساعة لمساعدتك في أي وقت وبأسرع رد.</div>
                         </div>
                         <a href="{{ $whatsappContact?->action_url ?? '#' }}" target="_blank" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-500 transition-all shrink-0 flex items-center justify-center gap-2">
                             <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span x-text="trans('faqContactCta')"></span>
+                            <span x-text="trans('faqContactCta')">تواصل معنا عبر واتساب</span>
                         </a>
                     </div>
 
@@ -1545,20 +1530,17 @@
                         <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-brand-500/30 rounded-full blur-3xl pointer-events-none"></div>
 
                         <div class="relative z-10 max-w-3xl mx-auto space-y-6">
-                            <span class="px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold border border-white/20 inline-block uppercase tracking-wider" x-text="trans('finalCtaSub')">
-                            </span>
-                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight" x-text="trans('finalCtaTitle')">
-                            </h2>
-                            <p class="text-base sm:text-lg text-gray-200 font-normal leading-relaxed" x-text="trans('finalCtaDesc')">
-                            </p>
+                            <span class="px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold border border-white/20 inline-block uppercase tracking-wider" x-text="trans('finalCtaSub')">🚀 ابدأ رحلة نجاحك النهاردة</span>
+                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight" x-text="trans('finalCtaTitle')">جاهز تنقل تجارتك الإلكترونية لمستوى تاني من المبيعات؟</h2>
+                            <p class="text-base sm:text-lg text-gray-200 font-normal leading-relaxed" x-text="trans('finalCtaDesc')">أنشئ متجرك في أقل من 3 دقايق، وابدأ استلم أوردرات الدفع عند الاستلام بعمولة 0% على كل المبيعات!</p>
                             <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                                 <a href="{{ Route::has('register') ? route('register') : '#pricing' }}" class="w-full sm:w-auto px-10 py-5 rounded-2xl font-black text-base text-dark-bg bg-white hover:bg-gray-100 shadow-2xl shadow-white/20 hover:shadow-white/30 hover:-translate-y-1 transition-all duration-300 text-center flex items-center justify-center gap-3">
-                                    <span x-text="trans('heroCtaStart')"></span>
+                                    <span x-text="trans('heroCtaStart')">ابدأ متجرك الآن 🚀</span>
                                     <i class="fa-solid fa-arrow-left text-brand-600"></i>
                                 </a>
                                 <a href="{{ $whatsappContact?->action_url ?? ($phoneContact?->action_url ?? '#') }}" target="_blank" class="w-full sm:w-auto px-8 py-5 rounded-2xl font-bold text-base text-white bg-emerald-600/90 hover:bg-emerald-600 border border-emerald-400/30 transition-all text-center flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40">
                                     <i class="fa-brands fa-whatsapp text-xl"></i>
-                                    <span x-text="trans('finalCtaSupport')"></span>
+                                    <span x-text="trans('finalCtaSupport')">تواصل مع الدعم الفني</span>
                                 </a>
                             </div>
                         </div>
@@ -1587,11 +1569,10 @@
                             </div>
                             <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white font-sans">
                                 <span x-show="lang === 'ar'">فاست أوردر</span>
-                                <span x-show="lang === 'en'">Fast Order</span>
+                                <span x-show="lang === 'en'" style="display:none;">Fast Order</span>
                             </span>
                         </a>
-                        <p class="text-slate-500 dark:text-gray-400 text-sm leading-relaxed pr-2" x-text="trans('footerDesc')">
-                        </p>
+                        <p class="text-slate-500 dark:text-gray-400 text-sm leading-relaxed pr-2" x-text="trans('footerDesc')">فاست اوردر هي المنصة الأسرع والأسهل لإنشاء المتاجر الإلكترونية وصفحات الهبوط لمبيعات الدفع عند الاستلام في مصر، بدون عمولات أو تعقيدات تقنية.</p>
                         <div class="flex items-center gap-3 pt-2">
                             <a href="#" class="w-10 h-10 rounded-xl bg-white dark:bg-white/5 hover:bg-brand-600 border border-slate-200 dark:border-white/10 hover:border-brand-500 flex items-center justify-center text-slate-500 dark:text-gray-300 hover:text-white transition-all">
                                 <i class="fa-brands fa-facebook-f"></i>
@@ -1610,36 +1591,40 @@
 
                     <!-- Col 2: Quick Links -->
                     <div class="lg:col-span-2 space-y-4">
-                        <h4 class="text-base font-bold text-slate-900 dark:text-white tracking-wide" x-text="trans('footerQuickLinks')"></h4>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white tracking-wide" x-text="trans('footerQuickLinks')">روابط سريعة</h4>
                         <ul class="space-y-2.5 text-sm font-medium text-slate-500 dark:text-gray-400">
-                            <li><a href="#features" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('features')"></span></a></li>
-                            <li><a href="#how-it-works" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('howItWorks')"></span></a></li>
-                            <li><a href="#pricing" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('pricing')"></span></a></li>
-                            <li><a href="#testimonials" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('partners')"></span></a></li>
-                            <li><a href="#faq" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('faq')"></span></a></li>
+                            <li><a href="#features" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('features')">المميزات</span></a></li>
+                            <li><a href="#how-it-works" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('howItWorks')">إزاي تبدأ</span></a></li>
+                            <li><a href="{{ route('platform.pricing') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('pricing')">الباقات والأسعار</span></a></li>
+                            <li><a href="{{ route('main.about') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span>من نحن</span></a></li>
+                            <li><a href="#faq" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-brand-500"></i> <span x-text="trans('faq')">الأسئلة الشائعة</span></a></li>
                         </ul>
                     </div>
 
-                    <!-- Col 3: Support & Resources -->
+                    <!-- Col 3: Guides, Comparisons & Support -->
                     <div class="lg:col-span-3 space-y-4">
-                        <h4 class="text-base font-bold text-slate-900 dark:text-white tracking-wide" x-text="trans('footerHelpSupport')"></h4>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white tracking-wide">مقارنات وأدلة التجار</h4>
                         <ul class="space-y-2.5 text-sm font-medium text-slate-500 dark:text-gray-400">
-                            <li><a href="{{ route('main.help') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-book text-pink-500 text-xs"></i> <span x-text="trans('footerHelpCenter')"></span></a></li>
-                            <li><a href="https://www.youtube.com/@RadyEmam-x4z" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-brands fa-youtube text-red-500 text-xs"></i> <span x-text="trans('footerVideoAcademy')"></span></a></li>
-                            <li><a href="{{ $whatsappContact?->action_url ?? '#contact' }}" target="_blank" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-headset text-emerald-500 text-xs"></i> <span x-text="trans('finalCtaSupport')"></span></a></li>
+                            <li><a href="{{ route('main.seo.easy-order') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-500 text-xs"></i> <span>بديل ايزي اوردر في مصر</span></a></li>
+                            <li><a href="{{ route('main.seo.shopify') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-money-bill-wave text-emerald-500 text-xs"></i> <span>بديل شوبيفاي بالجنيه المصري</span></a></li>
+                            <li><a href="{{ route('main.seo.create-store') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-store text-brand-500 text-xs"></i> <span>إنشاء متجر إلكتروني في مصر</span></a></li>
+                            <li><a href="{{ route('main.seo.cod') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-truck-fast text-pink-500 text-xs"></i> <span>أفضل منصة للدفع عند الاستلام</span></a></li>
+                            <li><a href="{{ route('main.seo.compare') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-scale-balanced text-indigo-500 text-xs"></i> <span>مقارنة منصات المتاجر الإلكترونية</span></a></li>
+                            <li><a href="{{ route('main.help') }}" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-solid fa-book text-cyan-500 text-xs"></i> <span x-text="trans('footerHelpCenter')">مركز المساعدة والشروحات</span></a></li>
+                            <li><a href="https://www.youtube.com/@RadyEmam-x4z" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-2"><i class="fa-brands fa-youtube text-red-500 text-xs"></i> <span x-text="trans('footerVideoAcademy')">شروحات الفيديو وأكاديمية فاست اوردر</span></a></li>
                         </ul>
                     </div>
 
                     <!-- Col 4: Contact & Info -->
                     <div class="lg:col-span-3 space-y-4">
-                        <h4 class="text-base font-bold text-slate-900 dark:text-white tracking-wide" x-text="trans('footerContactUs')"></h4>
+                        <h4 class="text-base font-bold text-slate-900 dark:text-white tracking-wide" x-text="trans('footerContactUs')">تواصل معنا</h4>
                         <div class="space-y-3 text-sm text-slate-700 dark:text-gray-300">
                             <a href="{{ $phoneContact?->action_url ?? ($whatsappContact ? 'tel:'.$whatsappContact->phone_number : '#') }}" class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/5 hover:border-brand-500/50 transition-all">
                                 <div class="w-9 h-9 rounded-lg bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-phone"></i>
                                 </div>
                                 <div>
-                                    <div class="text-xs text-slate-400" x-text="trans('footerPhoneLabel')"></div>
+                                    <div class="text-xs text-slate-400" x-text="trans('footerPhoneLabel')">رقم الهاتف / الدعم</div>
                                     <div class="font-bold text-slate-900 dark:text-white font-mono">{{ $phoneContact?->phone_number ?? ($whatsappContact?->phone_number ?? '') }}</div>
                                 </div>
                             </a>
@@ -1657,8 +1642,8 @@
                                     <i class="fa-solid fa-clock"></i>
                                 </div>
                                 <div>
-                                    <div class="text-xs text-slate-400" x-text="trans('footerHoursLabel')"></div>
-                                    <div class="font-bold text-slate-900 dark:text-white" x-text="trans('footerHoursValue')"></div>
+                                    <div class="text-xs text-slate-400" x-text="trans('footerHoursLabel')">ساعات العمل</div>
+                                    <div class="font-bold text-slate-900 dark:text-white" x-text="trans('footerHoursValue')">دعم فني متواصل 24/7</div>
                                 </div>
                             </div>
                         </div>
@@ -1668,12 +1653,11 @@
 
                 <!-- Bottom Copyright & Legal -->
                 <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-slate-500 dark:text-gray-400">
-                    <div x-text="trans('footerCopyright')">
-                    </div>
+                    <div x-text="trans('footerCopyright')">جميع الحقوق محفوظة © 2026 فاست اوردر (Fast Order). صُنعت خصيصاً لتمكين التجارة الإلكترونية المصرية.</div>
                     <div class="flex items-center gap-6">
-                        <a href="{{ route('main.terms') }}" class="hover:text-slate-900 dark:hover:text-white transition-colors" x-text="trans('footerTerms')"></a>
-                        <a href="{{ route('main.privacy') }}" class="hover:text-slate-900 dark:hover:text-white transition-colors" x-text="trans('footerPrivacy')"></a>
-                        <a href="{{ route('main.sla') }}" class="hover:text-slate-900 dark:hover:text-white transition-colors" x-text="trans('footerRefund')"></a>
+                        <a href="{{ route('main.terms') }}" class="hover:text-slate-900 dark:hover:text-white transition-colors" x-text="trans('footerTerms')">شروط الاستخدام</a>
+                        <a href="{{ route('main.privacy') }}" class="hover:text-slate-900 dark:hover:text-white transition-colors" x-text="trans('footerPrivacy')">سياسة الخصوصية</a>
+                        <a href="{{ route('main.sla') }}" class="hover:text-slate-900 dark:hover:text-white transition-colors" x-text="trans('footerRefund')">سياسة الاسترجاع والخدمة</a>
                     </div>
                 </div>
 

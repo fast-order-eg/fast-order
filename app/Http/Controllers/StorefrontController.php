@@ -1327,43 +1327,125 @@ s0.parentNode.insertBefore(s1,s0);
             }
         }
 
-        // Clean existing static open graph & twitter tags if any
+        // Clean existing static open graph, twitter, canonical & robots tags if any
         $html = preg_replace('/<meta\s+property=["\']og:[^"\']+["\'][^>]*>/i', '', $html);
         $html = preg_replace('/<meta\s+name=["\']twitter:[^"\']+["\'][^>]*>/i', '', $html);
+        $html = preg_replace('/<link\s+rel=["\']canonical["\'][^>]*>/i', '', $html);
+        $html = preg_replace('/<meta\s+name=["\']robots["\'][^>]*>/i', '', $html);
 
-        // Handle Product Details Page specific SEO (JSON-LD & Title/Description/OpenGraph replacement)
+        $schemeHost = $request->getSchemeAndHttpHost();
+        $cleanDescText = function (?string $text, string $fallback, int $limit = 160): string {
+            $stripped = strip_tags((string) $text);
+            $normalized = trim((string) preg_replace('/\s+/u', ' ', $stripped));
+            return $normalized !== '' ? Str::limit($normalized, $limit) : $fallback;
+        };
+
+        $isPrivatePreview = $request->filled('preview_token') || $request->filled('token');
+        $noIndexPages = ['cart.html', 'checkout.html', 'account.html', 'order-success.html', 'tracking.html', 'wishlist.html'];
+        $robotsDirective = ($isPrivatePreview || in_array($page, $noIndexPages, true))
+            ? 'noindex, nofollow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+        $headInjections[] = '<meta name="robots" content="' . $robotsDirective . '" />';
+        $headInjections[] = '<link rel="alternate" type="text/plain" title="LLMs.txt" href="' . e($schemeHost . '/llms.txt') . '" />';
+
+        $ssrProductHtml = '';
+        $ssrCatalogNoscriptHtml = '';
+
+        // Handle Product Details Page specific SEO (JSON-LD, Canonical, OpenGraph & SSR Fallback)
         if ($page === 'product.html' && $request->has('id')) {
-            $productId = $request->query('id');
-            $product = Product::find($productId);
+            $productId = (int) $request->query('id');
+            $product = Product::with(['category', 'images'])->find($productId);
 
             if ($product) {
-                // Structured Data (JSON-LD) for Product Schema
-                $imageUrl = \App\Models\Product::resolveImageUrl($product->main_image_path ?: $product->image_url)
-                    ?: 'https://dummyimage.com/600x400/e5e7eb/9ca3af.png&text=No+Image';
-                
-                $rawDescription = strip_tags($product->description);
-                $description = Str::limit($rawDescription, 160) ?: ('اشتري ' . $product->name . ' بأفضل سعر وتوصيل سريع من متجر ' . $storeName);
-                
-                $price = $product->price_after ?? $product->price;
+                $canonicalUrl = $schemeHost . '/shop/product.html?id=' . $product->id;
+                $mainImageUrl = Product::resolveImageUrl($product->main_image_path ?: $product->image_url)
+                    ?: ($storeLogo ?: 'https://dummyimage.com/600x400/e5e7eb/9ca3af.png&text=No+Image');
+
+                $allImages = [$mainImageUrl];
+                foreach ($product->images ?? [] as $gImg) {
+                    $gUrl = Product::resolveImageUrl($gImg->image_path);
+                    if ($gUrl && !in_array($gUrl, $allImages, true)) {
+                        $allImages[] = $gUrl;
+                    }
+                }
+
+                $description = $cleanDescText(
+                    $product->description,
+                    'اشتري ' . $product->name . ' بأفضل سعر وتوصيل سريع والدفع عند الاستلام من متجر ' . $storeName,
+                    160
+                );
+
+                $price = (int) round((float) ($product->price_after ?? $product->price ?? 0));
+                $priceBefore = (int) round((float) ($product->price_before ?? 0));
+                $categoryName = $product->category?->name_ar ?: ($product->category?->name ?: null);
                 $pageTitle = $product->name . ' - ' . $storeName;
 
-                $jsonLd = [
-                    '@context' => 'https://schema.org/',
+                $productSchema = [
                     '@type' => 'Product',
+                    '@id' => $canonicalUrl . '#product',
                     'name' => $product->name,
-                    'image' => $imageUrl,
+                    'image' => count($allImages) === 1 ? $allImages[0] : $allImages,
                     'description' => $description,
                     'sku' => 'PROD-' . $product->id,
+                    'brand' => [
+                        '@type' => 'Brand',
+                        'name' => $storeName,
+                    ],
                     'offers' => [
                         '@type' => 'Offer',
-                        'url' => $request->fullUrl(),
+                        'url' => $canonicalUrl,
                         'priceCurrency' => 'EGP',
                         'price' => $price,
+                        'itemCondition' => 'https://schema.org/NewCondition',
                         'availability' => $product->stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-                        'priceValidUntil' => '2027-12-31'
-                    ]
+                        'priceValidUntil' => now()->addYear()->format('Y-m-d'),
+                        'seller' => [
+                            '@type' => 'Organization',
+                            'name' => $storeName,
+                            'url' => $schemeHost,
+                        ],
+                    ],
+                ];
+                if ($categoryName) {
+                    $productSchema['category'] = $categoryName;
+                }
+
+                $breadcrumbItems = [
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 1,
+                        'name' => $storeName,
+                        'item' => $schemeHost . '/',
+                    ],
+                ];
+                if ($categoryName && $product->category_id) {
+                    $breadcrumbItems[] = [
+                        '@type' => 'ListItem',
+                        'position' => 2,
+                        'name' => $categoryName,
+                        'item' => $schemeHost . '/shop/category-products.html?category_id=' . $product->category_id,
+                    ];
+                }
+                $breadcrumbItems[] = [
+                    '@type' => 'ListItem',
+                    'position' => count($breadcrumbItems) + 1,
+                    'name' => $product->name,
+                    'item' => $canonicalUrl,
                 ];
 
+                $jsonLd = [
+                    '@context' => 'https://schema.org',
+                    '@graph' => [
+                        $productSchema,
+                        [
+                            '@type' => 'BreadcrumbList',
+                            'itemListElement' => $breadcrumbItems,
+                        ],
+                    ],
+                ];
+
+                $headInjections[] = '<link rel="canonical" href="' . e($canonicalUrl) . '" />';
                 $headInjections[] = '<!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
 ' . json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . '
@@ -1375,14 +1457,16 @@ s0.parentNode.insertBefore(s1,s0);
 <meta property="og:site_name" content="' . e($storeName) . '" />
 <meta property="og:title" content="' . e($pageTitle) . '" />
 <meta property="og:description" content="' . e($description) . '" />
-<meta property="og:image" content="' . e($imageUrl) . '" />
-<meta property="og:url" content="' . e($request->fullUrl()) . '" />
+<meta property="og:image" content="' . e($mainImageUrl) . '" />
+<meta property="og:url" content="' . e($canonicalUrl) . '" />
+<meta property="og:locale" content="ar_EG" />
 <meta property="product:price:amount" content="' . e($price) . '" />
 <meta property="product:price:currency" content="EGP" />
+<meta property="product:availability" content="' . ($product->stock > 0 ? 'in stock' : 'out of stock') . '" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="' . e($pageTitle) . '" />
 <meta name="twitter:description" content="' . e($description) . '" />
-<meta name="twitter:image" content="' . e($imageUrl) . '" />';
+<meta name="twitter:image" content="' . e($mainImageUrl) . '" />';
 
                 // Replace Page Title dynamically
                 $titlePattern = '/<title>.*?<\/title>/i';
@@ -1393,34 +1477,125 @@ s0.parentNode.insertBefore(s1,s0);
                     $headInjections[] = $newTitle;
                 }
 
-                // Add Meta Description
+                // Add clean single-line Meta Description
+                $html = preg_replace('/<meta\s+name=["\']description["\'][^>]*>/i', '', $html);
                 $metaDesc = '<meta name="description" content="' . e($description) . '">';
                 $html = str_ireplace('</head>', $metaDesc . "\n</head>", $html);
+
+                // Build lightweight semantic SSR HTML inside #productRoot (instantly replaced by JS on browser load, directly readable by Googlebot & AI Crawlers)
+                $colorNames = collect(is_array($product->colors) ? $product->colors : [])
+                    ->map(fn($c) => is_array($c) ? ($c['name'] ?? '') : (string) $c)
+                    ->filter()->values()->all();
+                $sizeNames = collect(is_array($product->sizes) ? $product->sizes : [])
+                    ->map(fn($s) => is_string($s) ? trim($s) : '')
+                    ->filter()->values()->all();
+
+                $relatedForSeo = Product::where('is_active', true)
+                    ->where('id', '!=', $product->id)
+                    ->when($product->category_id, fn($q) => $q->where('category_id', $product->category_id))
+                    ->latest('id')
+                    ->limit(6)
+                    ->get(['id', 'name', 'price_after', 'price']);
+
+                $ssrLines = [];
+                $ssrLines[] = '<article class="seo-ssr-product" itemscope itemtype="https://schema.org/Product" style="padding:16px;background:#fff;border-radius:12px;">';
+                $ssrLines[] = '  <h1 itemprop="name" style="margin:0 0 8px;">' . e($product->name) . '</h1>';
+                if ($categoryName && $product->category_id) {
+                    $ssrLines[] = '  <p><a href="/shop/category-products.html?category_id=' . (int) $product->category_id . '">' . e($categoryName) . '</a> - ' . e($storeName) . '</p>';
+                }
+                $ssrLines[] = '  <img itemprop="image" src="' . e($mainImageUrl) . '" alt="' . e($product->name) . '" style="max-width:360px;height:auto;border-radius:10px;" />';
+                $priceText = number_format($price) . ' ج.م';
+                if ($priceBefore > $price) {
+                    $priceText .= ' (بدلاً من ' . number_format($priceBefore) . ' ج.م)';
+                }
+                $ssrLines[] = '  <p><strong>السعر:</strong> ' . e($priceText) . ' — ' . ($product->stock > 0 ? 'متوفر للطلب الآن والدفع عند الاستلام' : 'غير متوفر حالياً') . '</p>';
+                if ($product->shipping_type === 'free') {
+                    $ssrLines[] = '  <p>الشحن مجاني</p>';
+                }
+                if (!empty($colorNames)) {
+                    $ssrLines[] = '  <p><strong>الألوان المتاحة:</strong> ' . e(implode('، ', $colorNames)) . '</p>';
+                }
+                if (!empty($sizeNames)) {
+                    $ssrLines[] = '  <p><strong>المقاسات المتاحة:</strong> ' . e(implode('، ', $sizeNames)) . '</p>';
+                }
+                $ssrLines[] = '  <div itemprop="description">' . nl2br(e(trim(strip_tags((string) $product->description)) ?: $description)) . '</div>';
+                if ($relatedForSeo->isNotEmpty()) {
+                    $ssrLines[] = '  <nav aria-label="منتجات مشابهة"><h2>منتجات مشابهة في ' . e($storeName) . '</h2><ul>';
+                    foreach ($relatedForSeo as $relP) {
+                        $relPrice = (int) round((float) ($relP->price_after ?? $relP->price ?? 0));
+                        $ssrLines[] = '    <li><a href="/shop/product.html?id=' . (int) $relP->id . '">' . e($relP->name) . ' - ' . number_format($relPrice) . ' ج.م</a></li>';
+                    }
+                    $ssrLines[] = '  </ul></nav>';
+                }
+                $ssrLines[] = '</article>';
+                $ssrProductHtml = implode("\n", $ssrLines);
             }
         } else {
-            // General pages: replace title with store name
+            // General store pages SEO (Home, Categories, Products, Category-Products)
+            $cleanStoreDesc = $cleanDescText($storeDescription, 'تسوق أفضل المنتجات والعروض من متجر ' . $storeName, 160);
             $pageTitle = $storeName;
+            $canonicalUrl = $schemeHost . '/';
+
             if ($page === 'categories.html') {
                 $pageTitle = 'الأقسام - ' . $storeName;
+                $canonicalUrl = $schemeHost . '/shop/categories.html';
             } elseif ($page === 'products.html') {
                 $pageTitle = 'جميع المنتجات - ' . $storeName;
+                $canonicalUrl = $schemeHost . '/shop/products.html';
+            } elseif ($page === 'category-products.html') {
+                $catId = (int) $request->query('category_id', 0);
+                $catObj = $catId ? Category::find($catId) : null;
+                $catLabel = $catObj ? ($catObj->name_ar ?: $catObj->name) : 'منتجات القسم';
+                $pageTitle = $catLabel . ' - ' . $storeName;
+                $canonicalUrl = $catId ? ($schemeHost . '/shop/category-products.html?category_id=' . $catId) : ($schemeHost . '/shop/categories.html');
             } elseif ($page === 'cart.html') {
                 $pageTitle = 'سلة المشتريات - ' . $storeName;
+                $canonicalUrl = $schemeHost . '/shop/cart.html';
             } elseif ($page === 'contact.html') {
                 $pageTitle = 'تواصل معنا - ' . $storeName;
+                $canonicalUrl = $schemeHost . '/shop/contact.html';
             }
+
+            $storeSchema = [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'Store',
+                        '@id' => $schemeHost . '/#store',
+                        'name' => $storeName,
+                        'url' => $schemeHost . '/',
+                        'description' => $cleanStoreDesc,
+                        'image' => $storeLogo,
+                        'logo' => $storeLogo,
+                        'priceRange' => 'EGP',
+                    ],
+                    [
+                        '@type' => 'WebSite',
+                        '@id' => $schemeHost . '/#website',
+                        'name' => $storeName,
+                        'url' => $schemeHost . '/',
+                    ],
+                ],
+            ];
+
+            $headInjections[] = '<link rel="canonical" href="' . e($canonicalUrl) . '" />';
+            $headInjections[] = '<!-- Store Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+' . json_encode($storeSchema, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . '
+</script>';
 
             // Social Sharing & Open Graph Meta Tags (WhatsApp, Facebook, Twitter, Telegram)
             $headInjections[] = '<!-- Social Sharing & WhatsApp Preview Meta Tags -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="' . e($storeName) . '" />
 <meta property="og:title" content="' . e($pageTitle) . '" />
-<meta property="og:description" content="' . e($storeDescription) . '" />
+<meta property="og:description" content="' . e($cleanStoreDesc) . '" />
 <meta property="og:image" content="' . e($storeLogo) . '" />
-<meta property="og:url" content="' . e($request->fullUrl()) . '" />
+<meta property="og:url" content="' . e($canonicalUrl) . '" />
+<meta property="og:locale" content="ar_EG" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="' . e($pageTitle) . '" />
-<meta name="twitter:description" content="' . e($storeDescription) . '" />
+<meta name="twitter:description" content="' . e($cleanStoreDesc) . '" />
 <meta name="twitter:image" content="' . e($storeLogo) . '" />';
 
             $titlePattern = '/<title>.*?<\/title>/i';
@@ -1431,8 +1606,41 @@ s0.parentNode.insertBefore(s1,s0);
                 $headInjections[] = $newTitle;
             }
 
-            $metaDesc = '<meta name="description" content="' . e($storeDescription) . '">';
+            $html = preg_replace('/<meta\s+name=["\']description["\'][^>]*>/i', '', $html);
+            $metaDesc = '<meta name="description" content="' . e($cleanStoreDesc) . '">';
             $html = str_ireplace('</head>', $metaDesc . "\n</head>", $html);
+
+            // Crawl-friendly noscript catalog links on store index/products/categories pages
+            if (in_array($page, ['index.html', 'products.html', 'categories.html', 'category-products.html'], true)) {
+                $catLinks = Category::limit(30)->get(['id', 'name', 'name_ar']);
+                $prodQuery = Product::where('is_active', true)->latest('id')->limit(60);
+                if ($page === 'category-products.html' && $request->filled('category_id')) {
+                    $prodQuery->where('category_id', (int) $request->query('category_id'));
+                }
+                $prodLinks = $prodQuery->get(['id', 'name', 'price_after', 'price']);
+
+                $ns = ['<noscript><section style="padding:16px;">'];
+                $ns[] = '<h1>' . e($pageTitle) . '</h1>';
+                $ns[] = '<p>' . e($cleanStoreDesc) . '</p>';
+                if ($catLinks->isNotEmpty()) {
+                    $ns[] = '<h2>أقسام ' . e($storeName) . '</h2><ul>';
+                    foreach ($catLinks as $cItem) {
+                        $cTitle = $cItem->name_ar ?: $cItem->name;
+                        $ns[] = '<li><a href="/shop/category-products.html?category_id=' . (int) $cItem->id . '">' . e($cTitle) . '</a></li>';
+                    }
+                    $ns[] = '</ul>';
+                }
+                if ($prodLinks->isNotEmpty()) {
+                    $ns[] = '<h2>منتجات ' . e($storeName) . '</h2><ul>';
+                    foreach ($prodLinks as $pItem) {
+                        $pPrice = (int) round((float) ($pItem->price_after ?? $pItem->price ?? 0));
+                        $ns[] = '<li><a href="/shop/product.html?id=' . (int) $pItem->id . '">' . e($pItem->name) . ' — ' . number_format($pPrice) . ' ج.م</a></li>';
+                    }
+                    $ns[] = '</ul>';
+                }
+                $ns[] = '</section></noscript>';
+                $ssrCatalogNoscriptHtml = implode("\n", $ns);
+            }
         }
 
         // Inject Mobile-optimized 2-line Product Titles (Amazon style)
@@ -1496,6 +1704,21 @@ s0.parentNode.insertBefore(s1,s0);
   }
 }
 </style>';
+
+        // Inject SSR product content directly inside #productRoot for instant Googlebot & AI crawler readability
+        if ($ssrProductHtml !== '') {
+            $html = preg_replace(
+                '/(<div\s+id=["\']productRoot["\'][^>]*>)\s*(<\/div>)/i',
+                '$1' . "\n" . $ssrProductHtml . "\n" . '$2',
+                $html,
+                1
+            );
+        }
+
+        // Inject noscript catalog links before </main> on store index/products/categories pages
+        if ($ssrCatalogNoscriptHtml !== '' && stripos($html, '</main>') !== false) {
+            $html = str_ireplace('</main>', $ssrCatalogNoscriptHtml . "\n</main>", $html);
+        }
 
         // Inject Head Scripts
         if (!empty($headInjections)) {
@@ -2291,83 +2514,248 @@ HTML;
     }
 
     /**
-     * Generate dynamic sitemap.xml for the tenant.
+     * Generate dynamic sitemap.xml for the tenant (with product images & lastmod).
      */
     public function sitemap(Request $request)
     {
-        $categories = Category::all();
-        $products = Product::where('is_active', true)->get();
+        $tenant = app()->bound(\App\Models\Tenant::class) ? app(\App\Models\Tenant::class) : null;
         $host = $request->getSchemeAndHttpHost();
+        $cacheKey = 'store_sitemap_xml_' . ($tenant?->id ?? md5($host));
 
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        $xml = \Illuminate\Support\Facades\Cache::remember($cacheKey, 1800, function () use ($host) {
+            $xmlEsc = fn(string $v): string => htmlspecialchars($v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $categories = Category::orderBy('id')->get(['id', 'name', 'name_ar', 'updated_at']);
+            $products = Product::where('is_active', true)
+                ->orderByDesc('updated_at')
+                ->get(['id', 'name', 'main_image_path', 'image_url', 'updated_at']);
 
-        // Main Home (Shop Index)
-        $xml .= '  <url>' . "\n";
-        $xml .= '    <loc>' . $host . '/shop/</loc>' . "\n";
-        $xml .= '    <priority>1.0</priority>' . "\n";
-        $xml .= '    <changefreq>daily</changefreq>' . "\n";
-        $xml .= '  </url>' . "\n";
+            $latestDate = $products->first()?->updated_at?->format('Y-m-d') ?: now()->format('Y-m-d');
 
-        // Categories List
-        $xml .= '  <url>' . "\n";
-        $xml .= '    <loc>' . $host . '/shop/categories.html</loc>' . "\n";
-        $xml .= '    <priority>0.8</priority>' . "\n";
-        $xml .= '    <changefreq>weekly</changefreq>' . "\n";
-        $xml .= '  </url>' . "\n";
+            $out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+            $out .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
 
-        // Products List
-        $xml .= '  <url>' . "\n";
-        $xml .= '    <loc>' . $host . '/shop/products.html</loc>' . "\n";
-        $xml .= '    <priority>0.8</priority>' . "\n";
-        $xml .= '    <changefreq>daily</changefreq>' . "\n";
-        $xml .= '  </url>' . "\n";
+            // Main Home
+            $out .= "  <url>\n";
+            $out .= '    <loc>' . $xmlEsc($host . '/') . "</loc>\n";
+            $out .= '    <lastmod>' . $latestDate . "</lastmod>\n";
+            $out .= "    <priority>1.0</priority>\n";
+            $out .= "    <changefreq>daily</changefreq>\n";
+            $out .= "  </url>\n";
 
-        // Contact Page
-        $xml .= '  <url>' . "\n";
-        $xml .= '    <loc>' . $host . '/shop/contact.html</loc>' . "\n";
-        $xml .= '    <priority>0.5</priority>' . "\n";
-        $xml .= '    <changefreq>monthly</changefreq>' . "\n";
-        $xml .= '  </url>' . "\n";
+            // Products List
+            $out .= "  <url>\n";
+            $out .= '    <loc>' . $xmlEsc($host . '/shop/products.html') . "</loc>\n";
+            $out .= '    <lastmod>' . $latestDate . "</lastmod>\n";
+            $out .= "    <priority>0.9</priority>\n";
+            $out .= "    <changefreq>daily</changefreq>\n";
+            $out .= "  </url>\n";
 
-        // Categories URLs
-        foreach ($categories as $category) {
-            $xml .= '  <url>' . "\n";
-            $xml .= '    <loc>' . $host . '/shop/category-products.html?category_id=' . $category->id . '</loc>' . "\n";
-            $xml .= '    <priority>0.6</priority>' . "\n";
-            $xml .= '    <changefreq>weekly</changefreq>' . "\n";
-            $xml .= '  </url>' . "\n";
-        }
+            // Categories List
+            $out .= "  <url>\n";
+            $out .= '    <loc>' . $xmlEsc($host . '/shop/categories.html') . "</loc>\n";
+            $out .= '    <lastmod>' . $latestDate . "</lastmod>\n";
+            $out .= "    <priority>0.8</priority>\n";
+            $out .= "    <changefreq>weekly</changefreq>\n";
+            $out .= "  </url>\n";
 
-        // Products URLs
-        foreach ($products as $product) {
-            $xml .= '  <url>' . "\n";
-            $xml .= '    <loc>' . $host . '/shop/product.html?id=' . $product->id . '</loc>' . "\n";
-            $xml .= '    <priority>0.7</priority>' . "\n";
-            $xml .= '    <changefreq>daily</changefreq>' . "\n";
-            $xml .= '  </url>' . "\n";
-        }
+            // Contact Page
+            $out .= "  <url>\n";
+            $out .= '    <loc>' . $xmlEsc($host . '/shop/contact.html') . "</loc>\n";
+            $out .= "    <priority>0.5</priority>\n";
+            $out .= "    <changefreq>monthly</changefreq>\n";
+            $out .= "  </url>\n";
 
-        $xml .= '</urlset>';
+            // Categories URLs
+            foreach ($categories as $category) {
+                $catMod = $category->updated_at?->format('Y-m-d') ?: $latestDate;
+                $out .= "  <url>\n";
+                $out .= '    <loc>' . $xmlEsc($host . '/shop/category-products.html?category_id=' . $category->id) . "</loc>\n";
+                $out .= '    <lastmod>' . $catMod . "</lastmod>\n";
+                $out .= "    <priority>0.7</priority>\n";
+                $out .= "    <changefreq>weekly</changefreq>\n";
+                $out .= "  </url>\n";
+            }
 
-        return response($xml)->header('Content-Type', 'application/xml');
+            // Products URLs with Google Image Sitemap extension
+            foreach ($products as $product) {
+                $prodMod = $product->updated_at?->format('Y-m-d') ?: $latestDate;
+                $imgUrl = Product::resolveImageUrl($product->main_image_path ?: $product->image_url);
+                $out .= "  <url>\n";
+                $out .= '    <loc>' . $xmlEsc($host . '/shop/product.html?id=' . $product->id) . "</loc>\n";
+                $out .= '    <lastmod>' . $prodMod . "</lastmod>\n";
+                $out .= "    <priority>0.85</priority>\n";
+                $out .= "    <changefreq>daily</changefreq>\n";
+                if ($imgUrl && str_starts_with($imgUrl, 'http')) {
+                    $out .= "    <image:image>\n";
+                    $out .= '      <image:loc>' . $xmlEsc($imgUrl) . "</image:loc>\n";
+                    $out .= '      <image:title>' . $xmlEsc((string) $product->name) . "</image:title>\n";
+                    $out .= "    </image:image>\n";
+                }
+                $out .= "  </url>\n";
+            }
+
+            $out .= '</urlset>';
+            return $out;
+        });
+
+        return response($xml, 200)
+            ->header('Content-Type', 'application/xml; charset=UTF-8')
+            ->header('Cache-Control', 'public, max-age=1800');
     }
 
     /**
-     * Serve dynamic robots.txt pointing to the tenant's dynamic sitemap.
+     * Serve dynamic robots.txt pointing to the tenant's own sitemap and allowing Search & AI crawlers.
      */
     public function robots(Request $request)
     {
         $host = $request->getSchemeAndHttpHost();
 
         $content = "User-agent: *\n";
+        $content .= "Allow: /\n";
         $content .= "Disallow: /admin/\n";
+        $content .= "Disallow: /api/\n";
+        $content .= "Disallow: /cart\n";
         $content .= "Disallow: /checkout\n";
         $content .= "Disallow: /order-success\n";
-        $content .= "Allow: /\n\n";
-        $content .= "Sitemap: " . $host . "/sitemap.xml\n";
+        $content .= "Disallow: /account\n";
+        $content .= "Disallow: /storage/*.php\n\n";
 
-        return response($content)->header('Content-Type', 'text/plain');
+        $aiBots = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'Google-Extended', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'anthropic-ai', 'Applebot-Extended', 'Meta-ExternalAgent'];
+        foreach ($aiBots as $bot) {
+            $content .= "User-agent: {$bot}\nAllow: /\nDisallow: /admin/\n\n";
+        }
+
+        $content .= "Sitemap: {$host}/sitemap.xml\n";
+        $content .= "# LLMs Catalog: {$host}/llms.txt\n";
+
+        return response($content, 200)
+            ->header('Content-Type', 'text/plain; charset=UTF-8')
+            ->header('Cache-Control', 'public, max-age=3600');
+    }
+
+    /**
+     * Serve dynamic llms.txt for AI Search engines (ChatGPT, Gemini, Perplexity, Claude) per tenant store.
+     */
+    public function llmsTxt(Request $request)
+    {
+        return $this->buildStoreLlmsResponse($request, false);
+    }
+
+    /**
+     * Serve full product catalog in llms-full.txt for AI Search engines per tenant store.
+     */
+    public function llmsFullTxt(Request $request)
+    {
+        return $this->buildStoreLlmsResponse($request, true);
+    }
+
+    protected function buildStoreLlmsResponse(Request $request, bool $full)
+    {
+        $tenant = app()->bound(\App\Models\Tenant::class) ? app(\App\Models\Tenant::class) : null;
+        $host = $request->getSchemeAndHttpHost();
+        $cacheKey = 'store_llms_' . ($full ? 'full_' : 'short_') . ($tenant?->id ?? md5($host));
+
+        $body = \Illuminate\Support\Facades\Cache::remember($cacheKey, 1800, function () use ($tenant, $host, $full) {
+            $storeName = Setting::get('store_name') ?: ($tenant?->name ?? 'متجر إلكتروني');
+            $storeDesc = trim((string) preg_replace('/\s+/u', ' ', strip_tags((string) Setting::get('store_description', ''))));
+            if ($storeDesc === '') {
+                $storeDesc = "متجر {$storeName} الإلكتروني في مصر — تسوق أونلاين مع الدفع عند الاستلام والتوصيل لجميع المحافظات.";
+            }
+            $phone = Setting::get('phone', '');
+            $whatsapp = Setting::get('whatsapp', '');
+
+            $categories = Category::orderBy('id')->get(['id', 'name', 'name_ar']);
+            $productsQuery = Product::with('category')
+                ->where('is_active', true)
+                ->orderByDesc('updated_at');
+
+            if (!$full) {
+                $productsQuery->limit(80);
+            } else {
+                $productsQuery->limit(500);
+            }
+            $products = $productsQuery->get(['id', 'category_id', 'name', 'description', 'price', 'price_before', 'price_after', 'stock', 'sizes', 'colors', 'shipping_type', 'main_image_path', 'image_url']);
+
+            $lines = [];
+            $lines[] = "# {$storeName}";
+            $lines[] = "";
+            $lines[] = "> {$storeDesc}";
+            $lines[] = "";
+            $lines[] = "## معلومات المتجر";
+            $lines[] = "- **اسم المتجر**: {$storeName}";
+            $lines[] = "- **رابط المتجر**: {$host}/";
+            $lines[] = "- **الدولة والعملة**: مصر — الجنيه المصري (EGP)";
+            $lines[] = "- **طريقة الدفع والتوصيل**: الدفع عند الاستلام (Cash on Delivery) مع الشحن لجميع محافظات مصر.";
+            if ($phone) {
+                $lines[] = "- **الهاتف**: {$phone}";
+            }
+            if ($whatsapp) {
+                $lines[] = "- **واتساب**: {$whatsapp}";
+            }
+            $lines[] = "- **خريطة الموقع**: {$host}/sitemap.xml";
+            $lines[] = "- **الكتالوج الكامل للذكاء الاصطناعي**: {$host}/llms-full.txt";
+            $lines[] = "- **المنصة المشغّلة**: فاست أوردر (Fast Order — https://fast-order-eg.tech)";
+            $lines[] = "";
+
+            if ($categories->isNotEmpty()) {
+                $lines[] = "## أقسام المتجر";
+                foreach ($categories as $cat) {
+                    $cName = $cat->name_ar ?: $cat->name;
+                    $lines[] = "- [{$cName}]({$host}/shop/category-products.html?category_id={$cat->id})";
+                }
+                $lines[] = "";
+            }
+
+            $lines[] = "## " . ($full ? "الكتالوج الكامل للمنتجات المتاحة" : "أبرز المنتجات المتاحة للشراء");
+            if ($products->isEmpty()) {
+                $lines[] = "- لا توجد منتجات منشورة حالياً.";
+            } else {
+                foreach ($products as $p) {
+                    $pUrl = "{$host}/shop/product.html?id={$p->id}";
+                    $pPrice = (int) round((float) ($p->price_after ?? $p->price ?? 0));
+                    $pOld = (int) round((float) ($p->price_before ?? 0));
+                    $pStock = $p->stock > 0 ? 'متوفر' : 'غير متوفر حالياً';
+                    $pCat = $p->category?->name_ar ?: ($p->category?->name ?: '');
+                    $pDesc = trim((string) preg_replace('/\s+/u', ' ', strip_tags((string) $p->description)));
+
+                    if (!$full) {
+                        $shortDesc = $pDesc !== '' ? (' — ' . Str::limit($pDesc, 110)) : '';
+                        $priceInfo = $pOld > $pPrice ? "{$pPrice} ج.م (بدلاً من {$pOld} ج.م)" : "{$pPrice} ج.م";
+                        $lines[] = "- [{$p->name}]({$pUrl}): {$priceInfo} ({$pStock}){$shortDesc}";
+                    } else {
+                        $lines[] = "### {$p->name}";
+                        $lines[] = "- **الرابط المباشر**: {$pUrl}";
+                        if ($pCat !== '') {
+                            $lines[] = "- **القسم**: {$pCat}";
+                        }
+                        $lines[] = "- **السعر**: {$pPrice} ج.م" . ($pOld > $pPrice ? " (السعر قبل الخصم: {$pOld} ج.م)" : '');
+                        $lines[] = "- **الحالة**: {$pStock}" . ($p->shipping_type === 'free' ? ' — شحن مجاني' : '');
+                        $colorList = collect(is_array($p->colors) ? $p->colors : [])
+                            ->map(fn($c) => is_array($c) ? ($c['name'] ?? '') : (string) $c)
+                            ->filter()->values()->all();
+                        if (!empty($colorList)) {
+                            $lines[] = "- **الألوان المتاحة**: " . implode('، ', $colorList);
+                        }
+                        $sizeList = collect(is_array($p->sizes) ? $p->sizes : [])
+                            ->map(fn($s) => is_string($s) ? trim($s) : '')
+                            ->filter()->values()->all();
+                        if (!empty($sizeList)) {
+                            $lines[] = "- **المقاسات المتاحة**: " . implode('، ', $sizeList);
+                        }
+                        if ($pDesc !== '') {
+                            $lines[] = "- **الوصف**: " . Str::limit($pDesc, 450);
+                        }
+                        $lines[] = "";
+                    }
+                }
+            }
+
+            return implode("\n", $lines) . "\n";
+        });
+
+        return response($body, 200)
+            ->header('Content-Type', 'text/plain; charset=UTF-8')
+            ->header('Cache-Control', 'public, max-age=1800');
     }
 
     /**

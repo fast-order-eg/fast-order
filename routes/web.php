@@ -54,9 +54,34 @@ Route::domain($baseDomain)->group(function () {
     Route::get('/sla', [\App\Http\Controllers\PlatformController::class, 'sla'])->name('main.sla');
     Route::get('/help', [\App\Http\Controllers\PlatformController::class, 'help'])->name('main.help');
     Route::get('/ad-reports/{token}', [\App\Http\Controllers\AdReportPublicController::class, 'show'])->name('main.ad-reports.show');
+
+    // SEO & AI Search (GEO) Dynamic Platform Files
+    Route::get('/robots.txt', [\App\Http\Controllers\PlatformController::class, 'robots'])->name('main.robots');
+    Route::get('/sitemap.xml', [\App\Http\Controllers\PlatformController::class, 'sitemap'])->name('main.sitemap');
+    Route::get('/sitemap-stores.xml', [\App\Http\Controllers\PlatformController::class, 'storesSitemap'])->name('main.sitemap.stores');
+    Route::get('/llms.txt', [\App\Http\Controllers\PlatformController::class, 'llmsTxt'])->name('main.llms');
+    Route::get('/llms-full.txt', [\App\Http\Controllers\PlatformController::class, 'llmsFullTxt'])->name('main.llms.full');
+
+    // High-Intent SEO Comparison & Landing Pages (Competitors & Commercial Keywords)
+    Route::get('/easy-order-alternative', [\App\Http\Controllers\PlatformController::class, 'seoLanding'])
+        ->defaults('slug', 'easy-order-alternative')->name('main.seo.easy-order');
+    Route::get('/shopify-alternative-egypt', [\App\Http\Controllers\PlatformController::class, 'seoLanding'])
+        ->defaults('slug', 'shopify-alternative-egypt')->name('main.seo.shopify');
+    Route::get('/create-online-store-egypt', [\App\Http\Controllers\PlatformController::class, 'seoLanding'])
+        ->defaults('slug', 'create-online-store-egypt')->name('main.seo.create-store');
+    Route::get('/cod-ecommerce-platform', [\App\Http\Controllers\PlatformController::class, 'seoLanding'])
+        ->defaults('slug', 'cod-ecommerce-platform')->name('main.seo.cod');
+    Route::get('/compare', [\App\Http\Controllers\PlatformController::class, 'seoLanding'])
+        ->defaults('slug', 'compare')->name('main.seo.compare');
+
+    // Clean redirects from root domain /register and /login to app subdomain
+    Route::get('/register', [\App\Http\Controllers\PlatformController::class, 'redirectToRegister'])->name('main.register.redirect');
+    Route::get('/login', [\App\Http\Controllers\PlatformController::class, 'redirectToLogin'])->name('main.login.redirect');
 });
 
 Route::domain('app.' . $baseDomain)->group(function () {
+    Route::get('/robots.txt', [\App\Http\Controllers\PlatformController::class, 'appRobots'])->name('app.robots');
+    Route::get('/llms.txt', [\App\Http\Controllers\PlatformController::class, 'llmsTxt'])->name('app.llms');
     // Convenience redirects if user types /admin/login on super admin domain
     Route::get('/admin/login', function () {
         return redirect()->route('login');
@@ -432,9 +457,11 @@ Route::prefix('admin')->group(function () {
         
         Route::get('/', [\App\Http\Controllers\StorefrontController::class, 'servePage'])->name('storefront.home');
 
-        // Dynamic SEO & Metadata routes
+        // Dynamic SEO & AI Search (GEO) routes per tenant store
         Route::get('/sitemap.xml', [\App\Http\Controllers\StorefrontController::class, 'sitemap'])->name('storefront.sitemap');
         Route::get('/robots.txt', [\App\Http\Controllers\StorefrontController::class, 'robots'])->name('storefront.robots');
+        Route::get('/llms.txt', [\App\Http\Controllers\StorefrontController::class, 'llmsTxt'])->name('storefront.llms');
+        Route::get('/llms-full.txt', [\App\Http\Controllers\StorefrontController::class, 'llmsFullTxt'])->name('storefront.llms.full');
 
         // Dynamic Storefront rendering routes
         Route::get('/shop', [\App\Http\Controllers\StorefrontController::class, 'servePage']);
